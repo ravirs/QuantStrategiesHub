@@ -18,6 +18,10 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  experimental: {
+    // Add your preview URL origin here for Turbopack dev server
+    allowedDevOrigins: ["https://9004-idx-studio-1745701080315.cluster-aj77uug3sjd4iut4ev6a4jbtf2.cloudworkstations.dev"]
+  }
 };
 
 export default nextConfig;

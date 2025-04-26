@@ -3,21 +3,37 @@ import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 import { getFunctions } from "firebase/functions";
 
+// Using placeholder values for local development without real credentials
 const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
+  apiKey: "placeholder-api-key",
+  authDomain: "placeholder-auth-domain.firebaseapp.com",
+  projectId: "placeholder-project-id",
+  storageBucket: "placeholder-storage-bucket.appspot.com",
+  messagingSenderId: "placeholder-messaging-sender-id",
+  appId: "placeholder-app-id",
+  measurementId: "placeholder-measurement-id", // Optional
 };
 
 // Initialize Firebase
-const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
-const auth = getAuth(app);
-const db = getFirestore(app);
-const functions = getFunctions(app);
+let app;
+let auth;
+let db;
+let functions;
+
+try {
+  app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+  auth = getAuth(app);
+  db = getFirestore(app);
+  functions = getFunctions(app);
+} catch (error) {
+  console.error("Firebase initialization failed with placeholder config:", error);
+  // Assign null or dummy objects to prevent errors in components trying to use these
+  app = null;
+  auth = null; // Or a dummy auth object if needed
+  db = null;   // Or a dummy db object
+  functions = null; // Or a dummy functions object
+}
+
 
 // TODO: Configure Cloud Functions region if needed
 // connectFunctionsEmulator(functions, "localhost", 5001); // Uncomment for local development with emulators
